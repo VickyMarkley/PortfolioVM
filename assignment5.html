@@ -55,101 +55,213 @@
 		</footer>
 
 		<!-- Vega-Embed Script -->
-		<script type="text/javascript">
-			const spec = {
-				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-				"title": {
-    				"text": "Quarterly Posts by Platform (Q3 2025 - Q2 2026)",
-    				"fontSize": 16,
-   					"anchor": "start",
-    				"offset": 28
-  				},
-				"width": 600,
-				"height": 420,
-				"data": {
-					"values": [
-						{ "Quarter": "Q3 2025", "Platform": "Facebook", "Posts": 44 },
-						{ "Quarter": "Q3 2025", "Platform": "Instagram", "Posts": 41 },
-						{ "Quarter": "Q3 2025", "Platform": "X", "Posts": 42 },
-						{ "Quarter": "Q3 2025", "Platform": "LinkedIn", "Posts": 51 },
-						{ "Quarter": "Q4 2025", "Platform": "Facebook", "Posts": 33 },
-						{ "Quarter": "Q4 2025", "Platform": "Instagram", "Posts": 37 },
-						{ "Quarter": "Q4 2025", "Platform": "X", "Posts": 36 },
-						{ "Quarter": "Q4 2025", "Platform": "LinkedIn", "Posts": 37 },
-						{ "Quarter": "Q1 2026", "Platform": "Facebook", "Posts": 32 },
-						{ "Quarter": "Q1 2026", "Platform": "Instagram", "Posts": 30 },
-						{ "Quarter": "Q1 2026", "Platform": "X", "Posts": 32 },
-						{ "Quarter": "Q1 2026", "Platform": "LinkedIn", "Posts": 36 },
-						{ "Quarter": "Q2 2026", "Platform": "Facebook", "Posts": 44 },
-						{ "Quarter": "Q2 2026", "Platform": "Instagram", "Posts": 44 },
-						{ "Quarter": "Q2 2026", "Platform": "X", "Posts": 46 },
-						{ "Quarter": "Q2 2026", "Platform": "LinkedIn", "Posts": 48 }
-					]
-				},
-  				"mark": {
-    				"type": "bar",
-    				"cornerRadiusTopLeft": 2,
-   	 				"cornerRadiusTopRight": 2
-  				},
-				"params": [
-					{
-						"name": "platform_select",
-						"select": { "type": "point", "fields": ["Platform"] },
-						"bind": "legend"
-					}
-				],
-				"encoding": {
-					"x": {
-						"field": "Quarter",
-						"type": "ordinal",
-						"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
-						"axis": {
-					        "title": "Quarter",
-        					"labelAngle": 0,
-        					"labelPadding": 8,
-        					"ticks": false,
-        					"domainColor": "#d1d5db"
-      					}
-					},
-					"y": {
-      					"field": "Posts",
-      					"type": "quantitative",
-      					"axis": {
-        				"title": "Posts",
-        				"format": ",d",
-        				"domain": false,
-        				"ticks": false,
-        				"gridColor": "#ececec"
-      				}
-					"color": {
-						"field": "Platform",
-						"type": "nominal",
-						"scale": {
-							"domain": ["Facebook", "Instagram", "LinkedIn", "X"],
-							"range": ["#0082b5", "#3aaf4a", "#F8F4A6", "#FF4400"]
-					},
-					"legend": {
-        				"title": null,
-        				"orient": "top",
-        				"direction": "horizontal",
-        				"labelFontSize": 12,
-        				"symbolSize": 110,
-        				"offset": 8
-      				}
-					"opacity": {
-						"condition": { "param": "platform_select", "value": 1 },
-						"value": 0.25
-					},
-					"tooltip": [
-						{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
-						{ "field": "Platform", "type": "nominal", "title": "Platform" },
-						{ "field": "Posts", "type": "quantitative", "title": "Posts" }
-					]
+<script type="text/javascript">
+	const postsSpec = {
+		"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+		"title": {
+			"text": "Quarterly Posts by Platform (Q3 2025 - Q2 2026)",
+			"fontSize": 16,
+			"anchor": "start",
+			"offset": 28
+		},
+		"width": "container",
+		"height": 420,
+		"data": {
+			"values": [
+				{ "Quarter": "Q3 2025", "Platform": "Facebook", "Posts": 44 },
+				{ "Quarter": "Q3 2025", "Platform": "Instagram", "Posts": 41 },
+				{ "Quarter": "Q3 2025", "Platform": "X", "Posts": 42 },
+				{ "Quarter": "Q3 2025", "Platform": "LinkedIn", "Posts": 51 },
+				{ "Quarter": "Q4 2025", "Platform": "Facebook", "Posts": 33 },
+				{ "Quarter": "Q4 2025", "Platform": "Instagram", "Posts": 37 },
+				{ "Quarter": "Q4 2025", "Platform": "X", "Posts": 36 },
+				{ "Quarter": "Q4 2025", "Platform": "LinkedIn", "Posts": 37 },
+				{ "Quarter": "Q1 2026", "Platform": "Facebook", "Posts": 32 },
+				{ "Quarter": "Q1 2026", "Platform": "Instagram", "Posts": 30 },
+				{ "Quarter": "Q1 2026", "Platform": "X", "Posts": 32 },
+				{ "Quarter": "Q1 2026", "Platform": "LinkedIn", "Posts": 36 },
+				{ "Quarter": "Q2 2026", "Platform": "Facebook", "Posts": 44 },
+				{ "Quarter": "Q2 2026", "Platform": "Instagram", "Posts": 44 },
+				{ "Quarter": "Q2 2026", "Platform": "X", "Posts": 46 },
+				{ "Quarter": "Q2 2026", "Platform": "LinkedIn", "Posts": 48 }
+			]
+		},
+		"mark": {
+			"type": "bar",
+			"cornerRadiusTopLeft": 2,
+			"cornerRadiusTopRight": 2
+		},
+		"params": [
+			{
+				"name": "platform_select",
+				"select": { "type": "point", "fields": ["Platform"] },
+				"bind": "legend"
+			}
+		],
+		"encoding": {
+			"x": {
+				"field": "Quarter",
+				"type": "ordinal",
+				"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
+				"axis": {
+					"title": "Quarter",
+					"labelAngle": 0,
+					"labelPadding": 8,
+					"ticks": false,
+					"domainColor": "#d1d5db"
 				}
-			};
+			},
+			"y": {
+				"field": "Posts",
+				"type": "quantitative",
+				"axis": {
+					"title": "Posts",
+					"format": ",d",
+					"domain": false,
+					"ticks": false,
+					"gridColor": "#ececec"
+				}
+			},
+			"color": {
+				"field": "Platform",
+				"type": "nominal",
+				"scale": {
+					"domain": ["Facebook", "Instagram", "LinkedIn", "X"],
+					"range": ["#0082b5", "#3aaf4a", "#D4AC0D", "#FF4400"]
+				},
+				"legend": {
+					"title": null,
+					"orient": "top",
+					"direction": "horizontal",
+					"labelFontSize": 12,
+					"symbolSize": 110,
+					"offset": 8
+				}
+			},
+			"opacity": {
+				"condition": { "param": "platform_select", "empty": true, "value": 1 },
+				"value": 0.25
+			},
+			"tooltip": [
+				{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
+				{ "field": "Platform", "type": "nominal", "title": "Platform" },
+				{ "field": "Posts", "type": "quantitative", "title": "Posts", "format": ",d" }
+			]
+		},
+		"config": {
+			"view": { "stroke": null }
+		}
+	};
 
-			vegaEmbed('#vis', spec).catch(console.error);
-		</script>
+	const followersSpec = {
+		"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+		"title": {
+			"text": "Followers by Platform Over the Last 4 Quarters (Q3 2025 - Q2 2026)",
+			"fontSize": 16,
+			"anchor": "start",
+			"offset": 16
+		},
+		"width": "container",
+		"height": 420,
+		"data": {
+			"values": [
+				{ "Quarter": "Q3 2025", "Platform": "Facebook", "Followers": 9727 },
+				{ "Quarter": "Q3 2025", "Platform": "LinkedIn", "Followers": 8397 },
+				{ "Quarter": "Q3 2025", "Platform": "X", "Followers": 373 },
+				{ "Quarter": "Q3 2025", "Platform": "Instagram", "Followers": 315 },
+				{ "Quarter": "Q4 2025", "Platform": "Facebook", "Followers": 10431 },
+				{ "Quarter": "Q4 2025", "Platform": "LinkedIn", "Followers": 8756 },
+				{ "Quarter": "Q4 2025", "Platform": "X", "Followers": 376 },
+				{ "Quarter": "Q4 2025", "Platform": "Instagram", "Followers": 328 },
+				{ "Quarter": "Q1 2026", "Platform": "Facebook", "Followers": 10806 },
+				{ "Quarter": "Q1 2026", "Platform": "LinkedIn", "Followers": 9117 },
+				{ "Quarter": "Q1 2026", "Platform": "X", "Followers": 379 },
+				{ "Quarter": "Q1 2026", "Platform": "Instagram", "Followers": 329 },
+				{ "Quarter": "Q2 2026", "Platform": "Facebook", "Followers": 11230 },
+				{ "Quarter": "Q2 2026", "Platform": "LinkedIn", "Followers": 9499 },
+				{ "Quarter": "Q2 2026", "Platform": "X", "Followers": 383 },
+				{ "Quarter": "Q2 2026", "Platform": "Instagram", "Followers": 346 }
+			]
+		},
+		"mark": {
+			"type": "area",
+			"line": { "strokeWidth": 3.5 },
+			"point": { "size": 85, "filled": true, "stroke": "#ffffff", "strokeWidth": 1.5 }
+		},
+		"params": [
+			{
+				"name": "legend_select",
+				"select": { "type": "point", "fields": ["Platform"] },
+				"bind": "legend"
+			},
+			{
+				"name": "chart_select",
+				"select": { "type": "point", "fields": ["Platform"], "on": "click" }
+			}
+		],
+		"encoding": {
+			"x": {
+				"field": "Quarter",
+				"type": "ordinal",
+				"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
+				"axis": {
+					"title": null,
+					"labelAngle": 0,
+					"labelFontSize": 12,
+					"labelPadding": 8,
+					"domainColor": "#cccccc",
+					"tickColor": "#cccccc"
+				}
+			},
+			"y": {
+				"field": "Followers",
+				"type": "quantitative",
+				"scale": { "type": "log" },
+				"axis": {
+					"title": "Followers",
+					"format": ",d",
+					"gridColor": "#ececec",
+					"domain": false,
+					"ticks": false
+				}
+			},
+			"color": {
+				"field": "Platform",
+				"type": "nominal",
+				"scale": {
+					"domain": ["Facebook", "LinkedIn", "X", "Instagram"],
+					"range": ["#0082b5", "#D4AC0D", "#FF4400", "#3aaf4a"]
+				},
+				"legend": {
+					"title": null,
+					"orient": "top",
+					"direction": "horizontal",
+					"labelFontSize": 12,
+					"symbolSize": 110,
+					"offset": 8
+				}
+			},
+			"opacity": {
+				"condition": {
+					"test": { "or": [{ "param": "legend_select" }, { "param": "chart_select" }] },
+					"value": 1
+				},
+				"value": 0.2
+			},
+			"tooltip": [
+				{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
+				{ "field": "Platform", "type": "nominal", "title": "Platform" },
+				{ "field": "Followers", "type": "quantitative", "title": "Followers", "format": ",d" }
+			]
+		},
+		"config": {
+			"view": { "stroke": null }
+		}
+	};
+
+	vegaEmbed("#vis-posts", postsSpec).catch(console.error);
+	vegaEmbed("#vis-followers", followersSpec).catch(console.error);
+</script>
 
 		<!-- Template Scripts -->
 		<script src="assets/js/jquery.min.js"></script>
