@@ -168,34 +168,29 @@
   				"height": 420,
   				"autosize": {"type": "fit", "contains": "padding"},
   				"data": {
-    				"values": [
-      						{"Quarter": "Q3 2025", "Platform": "Facebook", "Followers": 9727},
-      						{"Quarter": "Q3 2025", "Platform": "LinkedIn", "Followers": 8397},
-      						{"Quarter": "Q3 2025", "Platform": "X", "Followers": 373},
-      						{"Quarter": "Q3 2025", "Platform": "Instagram", "Followers": 315},
-      						{"Quarter": "Q4 2025", "Platform": "Facebook", "Followers": 10431},
-      						{"Quarter": "Q4 2025", "Platform": "LinkedIn", "Followers": 8756},
-      						{"Quarter": "Q4 2025", "Platform": "X", "Followers": 376},
-      						{"Quarter": "Q4 2025", "Platform": "Instagram", "Followers": 328},
-      						{"Quarter": "Q1 2026", "Platform": "Facebook", "Followers": 10806},
-      						{"Quarter": "Q1 2026", "Platform": "LinkedIn", "Followers": 9117},
-      						{"Quarter": "Q1 2026", "Platform": "X", "Followers": 379},
-      						{"Quarter": "Q1 2026", "Platform": "Instagram", "Followers": 329},
-      						{"Quarter": "Q2 2026", "Platform": "Facebook", "Followers": 11230},
-      						{"Quarter": "Q2 2026", "Platform": "LinkedIn", "Followers": 9499},
-      						{"Quarter": "Q2 2026", "Platform": "X", "Followers": 383},
-      						{"Quarter": "Q2 2026", "Platform": "Instagram", "Followers": 346}
-    					]
-  				},
-  				"mark": {
-    				"type": "area",
-    				"line": {"strokeWidth": 3.5},
-    				"point": {
-      				"size": 85,
-      				"filled": true,
-      				"stroke": "#ffffff",
-      				"strokeWidth": 1.5
-    			}
+    					"values": [
+      							{"Quarter": "Q3 2025", "Platform": "Facebook", "Followers": 9727},
+      							{"Quarter": "Q3 2025", "Platform": "LinkedIn", "Followers": 8397},
+      							{"Quarter": "Q3 2025", "Platform": "X", "Followers": 373},
+      							{"Quarter": "Q3 2025", "Platform": "Instagram", "Followers": 315},
+      							{"Quarter": "Q4 2025", "Platform": "Facebook", "Followers": 10431},
+      							{"Quarter": "Q4 2025", "Platform": "LinkedIn", "Followers": 8756},
+      							{"Quarter": "Q4 2025", "Platform": "X", "Followers": 376},
+      							{"Quarter": "Q4 2025", "Platform": "Instagram", "Followers": 328},
+      							{"Quarter": "Q1 2026", "Platform": "Facebook", "Followers": 10806},
+      							{"Quarter": "Q1 2026", "Platform": "LinkedIn", "Followers": 9117},
+      							{"Quarter": "Q1 2026", "Platform": "X", "Followers": 379},
+      							{"Quarter": "Q1 2026", "Platform": "Instagram", "Followers": 329},
+      							{"Quarter": "Q2 2026", "Platform": "Facebook", "Followers": 11230},
+      							{"Quarter": "Q2 2026", "Platform": "LinkedIn", "Followers": 9499},
+      							{"Quarter": "Q2 2026", "Platform": "X", "Followers": 383},
+      							{"Quarter": "Q2 2026", "Platform": "Instagram", "Followers": 346}
+    				]
+  			},
+			"mark": {
+					"type": "line",
+					"strokeWidth": 3.5,
+					"point": { "size": 85, "filled": true, "stroke": "#ffffff", "strokeWidth": 1.5 }
   			},
   			"params": [
     				{
@@ -226,10 +221,10 @@
       						}
     				},
     				"y": {
-      						"stack": null,
       						"opacity": 0.15,
       						"field": "Followers",
       						"type": "quantitative",
+							"stack": null,
       						"scale": {"type": "log"},
       						"axis": {
         							"title": "Followers",
