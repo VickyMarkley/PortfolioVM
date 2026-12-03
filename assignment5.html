@@ -6,7 +6,7 @@
 -->
 <html>
 	<head>
-		<title>Portfolio 5</title>
+		<title>Final Project</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -24,7 +24,7 @@
 			<nav>
 				<ul>
 					<li><a href="index.html">Home</a></li>
-					<li><a href="assignment5.html" class="active">Assignment 5</a></li>
+					<li><a href="assignment5.html" class="active">Final Project</a></li>
 				</ul>
 			</nav>
 		</header>
@@ -35,7 +35,7 @@
 			<!-- Main -->
 			<section id="main" class="wrapper">
 				<div class="inner">
-					<h1 class="major">Assignment 5</h1>
+					<h1 class="major">Final Project</h1>
 					<p>Social media posts by quarter and platform (click a platform in the legend to highlight it).</p>
 
 					<!-- Chart Container -->
@@ -49,7 +49,7 @@
 		<footer id="footer" class="wrapper alt">
 			<div class="inner">
 				<ul class="menu">
-					<li>&copy; Vicky Markley. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					<li>&copy; Design: <a href="http://html5up.net">HTML5 UP</a></li>
 				</ul>
 			</div>
 		</footer>
@@ -58,8 +58,14 @@
 		<script type="text/javascript">
 			const spec = {
 				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+				"title": {
+    				"text": "Quarterly Posts by Platform (Q3 2025 - Q2 2026)",
+    				"fontSize": 16,
+   					"anchor": "start",
+    				"offset": 28
+  				},
 				"width": 600,
-				"height": 500,
+				"height": 420,
 				"data": {
 					"values": [
 						{ "Quarter": "Q3 2025", "Platform": "Facebook", "Posts": 44 },
@@ -80,7 +86,11 @@
 						{ "Quarter": "Q2 2026", "Platform": "LinkedIn", "Posts": 48 }
 					]
 				},
-				"mark": "bar",
+  				"mark": {
+    				"type": "bar",
+    				"cornerRadiusTopLeft": 2,
+   	 				"cornerRadiusTopRight": 2
+  				},
 				"params": [
 					{
 						"name": "platform_select",
@@ -93,17 +103,39 @@
 						"field": "Quarter",
 						"type": "ordinal",
 						"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
-						"axis": { "labelAngle": 0 }
+						"axis": {
+					        "title": "Quarter",
+        					"labelAngle": 0,
+        					"labelPadding": 8,
+        					"ticks": false,
+        					"domainColor": "#d1d5db"
+      					}
 					},
-					"y": { "field": "Posts", "type": "quantitative" },
+					"y": {
+      					"field": "Posts",
+      					"type": "quantitative",
+      					"axis": {
+        				"title": "Posts",
+        				"format": ",d",
+        				"domain": false,
+        				"ticks": false,
+        				"gridColor": "#ececec"
+      				}
 					"color": {
 						"field": "Platform",
 						"type": "nominal",
 						"scale": {
 							"domain": ["Facebook", "Instagram", "LinkedIn", "X"],
 							"range": ["#0082b5", "#3aaf4a", "#F8F4A6", "#FF4400"]
-						}
 					},
+					"legend": {
+        				"title": null,
+        				"orient": "top",
+        				"direction": "horizontal",
+        				"labelFontSize": 12,
+        				"symbolSize": 110,
+        				"offset": 8
+      				}
 					"opacity": {
 						"condition": { "param": "platform_select", "value": 1 },
 						"value": 0.25
