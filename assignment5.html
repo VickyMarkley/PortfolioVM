@@ -41,13 +41,12 @@
 			<!-- Side-by-Side Chart Containers -->
 			<div class="row gtr-uniform">
 				<div class="col-6 col-12-medium">
-					<div id="vis-posts" style="background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
+					<div id="vis-posts" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
 				</div>
 				<div class="col-6 col-12-medium">
-					<div id="vis-followers" style="background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
+					<div id="vis-followers" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
 				</div>
 			</div>
-
 		<!-- Footer -->
 		<footer id="footer" class="wrapper alt">
 			<div class="inner">
@@ -69,6 +68,7 @@
 				},
 				"width": "container",
 				"height": 420,
+				"autosize": { "type": "fit", "contains": "padding" },
 				"data": {
 					"values": [
 						{ "Quarter": "Q3 2025", "Platform": "Facebook", "Posts": 44 },
@@ -162,10 +162,11 @@
 					"text": "Followers by Platform Over the Last 4 Quarters (Q3 2025 - Q2 2026)",
 					"fontSize": 16,
 					"anchor": "start",
-					"offset": 16
+					"offset": 20
 				},
 				"width": "container",
 				"height": 420,
+				"autosize": { "type": "fit", "contains": "padding" },
 				"data": {
 					"values": [
 						{ "Quarter": "Q3 2025", "Platform": "Facebook", "Followers": 9727 },
