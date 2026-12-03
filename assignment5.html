@@ -11,6 +11,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
 		<!-- Vega, Vega-Lite, and Vega-Embed libraries -->
 		<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 		<script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
@@ -37,16 +38,20 @@
 				<div class="inner">
 					<h1 class="major">Final Project</h1>
 
-			<!-- Side-by-Side Chart Containers -->
-			<div class="row gtr-uniform">
-				<div class="col-6 col-12-medium">
-					<div id="vis-posts" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
+					<!-- Side-by-Side Chart Containers -->
+					<div class="row gtr-uniform">
+						<div class="col-6 col-12-medium">
+							<div id="vis-posts" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
+						</div>
+						<div class="col-6 col-12-medium">
+							<div id="vis-followers" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
+						</div>
+					</div>
 				</div>
-				<div class="col-6 col-12-medium">
-					<div id="vis-followers" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
-				</div>
-			</div>
-					
+			</section>
+
+		</div>
+
 		<!-- Footer -->
 		<footer id="footer" class="wrapper alt">
 			<div class="inner">
@@ -157,136 +162,149 @@
 			};
 
 			const followersSpec = {
-  				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
- 				"title": {
-    				"text": "Followers by Platform Over the Last 4 Quarters (Q3 2025 - Q2 2026)",
-    				"fontSize": 16,
-    				"anchor": "start",
-    				"offset": 20
-  				},
-  				"width": "container",
-  				"height": 420,
-  				"autosize": {"type": "fit", "contains": "padding"},
-  				"data": {
-    					"values": [
-      							{"Quarter": "Q3 2025", "Platform": "Facebook", "Followers": 9727},
-      							{"Quarter": "Q3 2025", "Platform": "LinkedIn", "Followers": 8397},
-      							{"Quarter": "Q3 2025", "Platform": "X", "Followers": 373},
-      							{"Quarter": "Q3 2025", "Platform": "Instagram", "Followers": 315},
-      							{"Quarter": "Q4 2025", "Platform": "Facebook", "Followers": 10431},
-      							{"Quarter": "Q4 2025", "Platform": "LinkedIn", "Followers": 8756},
-      							{"Quarter": "Q4 2025", "Platform": "X", "Followers": 376},
-      							{"Quarter": "Q4 2025", "Platform": "Instagram", "Followers": 328},
-      							{"Quarter": "Q1 2026", "Platform": "Facebook", "Followers": 10806},
-      							{"Quarter": "Q1 2026", "Platform": "LinkedIn", "Followers": 9117},
-      							{"Quarter": "Q1 2026", "Platform": "X", "Followers": 379},
-      							{"Quarter": "Q1 2026", "Platform": "Instagram", "Followers": 329},
-      							{"Quarter": "Q2 2026", "Platform": "Facebook", "Followers": 11230},
-      							{"Quarter": "Q2 2026", "Platform": "LinkedIn", "Followers": 9499},
-      							{"Quarter": "Q2 2026", "Platform": "X", "Followers": 383},
-      							{"Quarter": "Q2 2026", "Platform": "Instagram", "Followers": 346}
-    				]
-  			},
-			"mark": {
-					"type": "line",
-					"strokeWidth": 3.5,
-					"point": { "size": 85, "filled": true, "stroke": "#ffffff", "strokeWidth": 1.5 }
-  			},
-  			"params": [
-    				{
-      					"name": "legend_select",
-      					"select": {"type": "point", "fields": ["Platform"]},
-      					"bind": "legend"
-    				},
-    				{
-      					"name": "chart_select",
-      					"select": {"type": "point", "fields": ["Platform"], "on": "click"}
-    					}
-  			],
-  			"encoding": {
-    				"x": {
-      						"field": "Quarter",
-      						"type": "ordinal",
-      						"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
-      						"axis": {
-    								"title": null,
-    								"labelAngle": 0,
-        							"labelFontSize": 12,
-        							"labelPadding": 8,
-        							"domainColor": "#cccccc",
-        							"tickColor": "#cccccc",
-        							"grid": true,
-        							"gridColor": "#ececec",
-        							"gridWidth": 1
-      						}
-    				},
-    				"y": {
-      						"opacity": 0.15,
-      						"field": "Followers",
-      						"type": "quantitative",
-							"stack": null,
-      						"scale": {"type": "log"},
-      						"axis": {
-        							"title": "Followers",
-        							"format": ",d",
-        							"gridColor": "#ececec",
-        							"domain": false,
-        							"ticks": false
-					    	}
-    				},
-    				"color": {
-      						"field": "Platform",
-      						"type": "nominal",
-      						"scale": {
-       								"domain": ["Facebook", "LinkedIn", "X", "Instagram"],
-						        	"range": ["#0082b5", "#D4AC0D", "#FF4400", "#3aaf4a"]
-      						},
-      						"legend": {
-        							"title": null,
-       	 							"orient": "top",
-        							"direction": "horizontal",
-        							"labelFontSize": 12,
-        							"symbolSize": 110,
-        							"offset": 8
-      						}
-    				},
-   					"fillOpacity": {
-      					"condition": {
-        					"test": {
-          						"and": [
-            						{ "param": "legend_select", "empty": false },
-            						{ "param": "chart_select" }
-          						]
-        					},
-        					"value": 0.35
-      					},
-      					"value": 0
-    				},
-    				"strokeOpacity": {
-      					"condition": {
-        					"test": {
-          						"and": [
-            						{ "param": "legend_select" },
-            						{ "param": "chart_select" }
-          						]
-        					},
-        					"value": 1
-      					},
-      					"value": 0.45
-    				},
-    				"tooltip": [
-      					{"field": "Quarter", "type": "ordinal", "title": "Quarter"},
-      					{"field": "Platform", "type": "nominal", "title": "Platform"},
-      					{
-        					"field": "Followers",
-        					"type": "quantitative",
-        					"title": "Followers",
-        					"format": ",d"
-      						}
-    					]
-  					},
-  					"config": {"view": {"stroke": null}}
+				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+				"title": {
+					"text": "Followers by Platform Over the Last 4 Quarters (Q3 2025 - Q2 2026)",
+					"fontSize": 14,
+					"anchor": "start",
+					"offset": 16
+				},
+				"width": "container",
+				"height": 420,
+				"autosize": { "type": "fit", "contains": "padding" },
+				"data": {
+					"values": [
+						{ "Quarter": "Q3 2025", "Platform": "Facebook", "Followers": 9727 },
+						{ "Quarter": "Q3 2025", "Platform": "Instagram", "Followers": 315 },
+						{ "Quarter": "Q3 2025", "Platform": "X", "Followers": 373 },
+						{ "Quarter": "Q3 2025", "Platform": "LinkedIn", "Followers": 8397 },
+						{ "Quarter": "Q4 2025", "Platform": "Facebook", "Followers": 10431 },
+						{ "Quarter": "Q4 2025", "Platform": "Instagram", "Followers": 328 },
+						{ "Quarter": "Q4 2025", "Platform": "X", "Followers": 376 },
+						{ "Quarter": "Q4 2025", "Platform": "LinkedIn", "Followers": 8756 },
+						{ "Quarter": "Q1 2026", "Platform": "Facebook", "Followers": 10806 },
+						{ "Quarter": "Q1 2026", "Platform": "Instagram", "Followers": 329 },
+						{ "Quarter": "Q1 2026", "Platform": "X", "Followers": 379 },
+						{ "Quarter": "Q1 2026", "Platform": "LinkedIn", "Followers": 9117 },
+						{ "Quarter": "Q2 2026", "Platform": "Facebook", "Followers": 11230 },
+						{ "Quarter": "Q2 2026", "Platform": "Instagram", "Followers": 346 },
+						{ "Quarter": "Q2 2026", "Platform": "X", "Followers": 383 },
+						{ "Quarter": "Q2 2026", "Platform": "LinkedIn", "Followers": 9499 }
+					]
+				},
+				"mark": {
+					"type": "area",
+					"line": {
+						"strokeWidth": 3.5
+					},
+					"point": {
+						"size": 85,
+						"filled": true,
+						"stroke": "#ffffff",
+						"strokeWidth": 1.5
 					}
+				},
+				"params": [
+					{
+						"name": "legend_select",
+						"select": { "type": "point", "fields": ["Platform"] },
+						"bind": "legend"
+					},
+					{
+						"name": "chart_select",
+						"select": { "type": "point", "fields": ["Platform"], "on": "click" }
+					}
+				],
+				"encoding": {
+					"x": {
+						"field": "Quarter",
+						"type": "ordinal",
+						"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
+						"axis": {
+							"title": null,
+							"labelAngle": 0,
+							"labelFontSize": 12,
+							"labelPadding": 8,
+							"domainColor": "#cccccc",
+							"tickColor": "#cccccc",
+							"grid": true,
+							"gridColor": "#ececec",
+							"gridWidth": 1
+						}
+					},
+					"y": {
+						"field": "Followers",
+						"type": "quantitative",
+						"stack": null,
+						"scale": { "type": "log" },
+						"axis": {
+							"title": null,
+							"labelFontSize": 12,
+							"labelPadding": 8,
+							"domain": false,
+							"ticks": false,
+							"gridColor": "#ececec",
+							"tickCount": 6
+						}
+					},
+					"color": {
+						"condition": {
+							"test": {
+								"and": [
+									{ "param": "legend_select" },
+									{ "param": "chart_select" }
+								]
+							},
+							"field": "Platform",
+							"type": "nominal",
+							"scale": {
+								"domain": ["Facebook", "LinkedIn", "X", "Instagram"],
+								"range": ["#0082b5", "#D4AC0D", "#FF4400", "#3aaf4a"]
+							},
+							"legend": {
+								"title": null,
+								"orient": "top",
+								"direction": "horizontal",
+								"labelFontSize": 12,
+								"symbolSize": 100,
+								"offset": 12
+							}
+						},
+						"value": "#d3d3d3"
+					},
+					"fillOpacity": {
+						"condition": {
+							"test": {
+								"and": [
+									{ "param": "legend_select", "empty": false },
+									{ "param": "chart_select" }
+								]
+							},
+							"value": 0.35
+						},
+						"value": 0
+					},
+					"strokeOpacity": {
+						"condition": {
+							"test": {
+								"and": [
+									{ "param": "legend_select" },
+									{ "param": "chart_select" }
+								]
+							},
+							"value": 1
+						},
+						"value": 0.45
+					},
+					"tooltip": [
+						{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
+						{ "field": "Platform", "type": "nominal", "title": "Platform" },
+						{ "field": "Followers", "type": "quantitative", "title": "Followers", "format": "," }
+					]
+				},
+				"config": {
+					"view": { "stroke": null }
+				}
 			};
 
 			vegaEmbed("#vis-posts", postsSpec, { actions: false }).catch(console.error);
