@@ -36,7 +36,6 @@
 			<section id="main" class="wrapper">
 				<div class="inner">
 					<h1 class="major">Final Project</h1>
-					<p>Social media posts by quarter and platform (click a platform in the legend to highlight it).</p>
 
 			<!-- Side-by-Side Chart Containers -->
 			<div class="row gtr-uniform">
@@ -47,6 +46,7 @@
 					<div id="vis-followers" style="width: 100%; box-sizing: border-box; background-color: #ffffff; padding: 20px; border-radius: 6px;"></div>
 				</div>
 			</div>
+					
 		<!-- Footer -->
 		<footer id="footer" class="wrapper alt">
 			<div class="inner">
@@ -215,6 +215,9 @@
 							"labelPadding": 8,
 							"domainColor": "#cccccc",
 							"tickColor": "#cccccc"
+							"grid": true,
+					        "gridColor": "#ececec",
+        					"gridWidth": 1
 						}
 					},
 					"y": {
@@ -245,13 +248,30 @@
 							"offset": 8
 						}
 					},
-					"opacity": {
-						"condition": {
-							"test": { "or": [{ "param": "legend_select" }, { "param": "chart_select" }] },
-							"value": 1
-						},
-						"value": 0.2
-					},
+   					"fillOpacity": {
+      					"condition": {
+        				"test": {
+          					"and": [
+            					{ "param": "legend_select", "empty": false },
+            					{ "param": "chart_select" }
+          					]
+       					 },
+        				"value": 0.35
+      				},
+      				"value": 0
+    			},
+    			"strokeOpacity": {
+     				"condition": {
+        				"test": {
+         	 				"and": [
+            					{ "param": "legend_select" },
+            					{ "param": "chart_select" }
+          					]
+        				},
+        				"value": 1
+      				},
+      				"value": 0.45
+    				},
 					"tooltip": [
 						{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
 						{ "field": "Platform", "type": "nominal", "title": "Platform" },
