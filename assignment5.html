@@ -89,3 +89,44 @@
 					}
 				],
 				"encoding": {
+					"x": {
+						"field": "Quarter",
+						"type": "ordinal",
+						"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
+						"axis": { "labelAngle": 0 }
+					},
+					"y": { "field": "Posts", "type": "quantitative" },
+					"color": {
+						"field": "Platform",
+						"type": "nominal",
+						"scale": {
+							"domain": ["Facebook", "Instagram", "LinkedIn", "X"],
+							"range": ["#0082b5", "#3aaf4a", "#F8F4A6", "#FF4400"]
+						}
+					},
+					"opacity": {
+						"condition": { "param": "platform_select", "value": 1 },
+						"value": 0.25
+					},
+					"tooltip": [
+						{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
+						{ "field": "Platform", "type": "nominal", "title": "Platform" },
+						{ "field": "Posts", "type": "quantitative", "title": "Posts" }
+					]
+				}
+			};
+
+			vegaEmbed('#vis', spec).catch(console.error);
+		</script>
+
+		<!-- Template Scripts -->
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/jquery.scrollex.min.js"></script>
+		<script src="assets/js/jquery.scrolly.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
