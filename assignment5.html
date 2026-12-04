@@ -49,13 +49,28 @@
 							<div style="background-color: #ffffff; padding: 20px; border-radius: 6px;">
 								<div id="vis-followers" style="width: 100%;"></div>
 							</div>
-						</div>
-						<div class="col-12">
-							<div style="background-color: #ffffff; padding: 20px; border-radius: 6px;">
-								<div id="vis-engagement" style="width: 100%;"></div>
+							<div class="col-12">
+								<div style="background-color: #ffffff; padding: 20px; border-radius: 6px;">
+									<div id="vis-engagement" style="width: 100%;"></div>
+								</div>
 							</div>
 						</div>
+
+						<hr />
+
+					<!-- Project Write-Up / Analysis -->
+						<h2>Project Overview</h2>
+						<p>My client wishes to say anonymous so let's call them Tone Paint. Tone Paint asked for me to find how engagment has changed over time. Engagement means a lot of things so I wanted to include the engagement, followers, and posts.</p>
+
+						<h3>Data Source</h3>
+						<p>The data came from the quartly social media analytics report from Tone Paint.</p>
+
+						<h3>Design Decisions</h3>
+						<p><strong>Decision 1 (Interactive Elements &amp; Click-to-Fill Area):</strong> I decided that making the graphs to be interactive would be best for people to be able to read the data. I originally wasn't going to go with it being interactive and instead have it be a still image of the graphs so the graphics could be viewed cleanly but from the feedback from my classmates I decided to go with making it interactive.</p>
+						<p><strong>Decision 2 (Color Consistency &amp; Small Multiples):</strong> I wanted to keep the color consistent for all three graphs so the platforms weren't confusing. I thought about making the colors different for each graph but it looked a bit confusing especially since all three graphs are using the same four platforms.</p>
+
 					</div>
+			</section>
 
 		<!-- Footer -->
 		<footer id="footer" class="wrapper alt">
@@ -71,7 +86,7 @@
 			const postsSpec = {
 				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
 				"title": {
-					"text": "Quarterly Posts by Platform Over the Last Four Quarters (Q3 2025 - Q2 2026)",
+					"text": "Quarterly Posts by Platform (Q3 2025 - Q2 2026)",
 					"fontSize": 14,
 					"anchor": "start",
 					"offset": 20
@@ -169,7 +184,7 @@
 			const followersSpec = {
 				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
 				"title": {
-					"text": "Followers by Platform Over the Last Four Quarters (Q3 2025 - Q2 2026)",
+					"text": "Followers by Platform (Q3 2025 - Q2 2026)",
 					"fontSize": 14,
 					"anchor": "start",
 					"offset": 16
@@ -315,7 +330,7 @@
 			const engagementSpec = {
 				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
 				"title": {
-					"text": "Social Media Engagement by Platform Over The Last Four Quarters (Q3 2025 - Q2 2026)",
+					"text": "Social Media Engagement by Platform (Q3 2025 - Q2 2026)",
 					"fontSize": 16,
 					"subtitleFontSize": 12,
 					"anchor": "start",
