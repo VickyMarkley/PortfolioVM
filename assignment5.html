@@ -50,6 +50,11 @@
 								<div id="vis-followers" style="width: 100%;"></div>
 							</div>
 						</div>
+						<div class="col-12">
+							<div style="background-color: #ffffff; padding: 20px; border-radius: 6px;">
+								<div id="vis-engagement" style="width: 100%;"></div>
+							</div>
+						</div>
 					</div>
 
 		<!-- Footer -->
@@ -66,7 +71,7 @@
 			const postsSpec = {
 				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
 				"title": {
-					"text": "Quarterly Posts by Platform Over the Last 4 Quarters (Q3 2025 - Q2 2026)",
+					"text": "Quarterly Posts by Platform Over the Last Four Quarters (Q3 2025 - Q2 2026)",
 					"fontSize": 14,
 					"anchor": "start",
 					"offset": 20
@@ -164,7 +169,7 @@
 			const followersSpec = {
 				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
 				"title": {
-					"text": "Followers by Platform Over the Last 4 Quarters (Q3 2025 - Q2 2026)",
+					"text": "Followers by Platform Over the Last Four Quarters (Q3 2025 - Q2 2026)",
 					"fontSize": 14,
 					"anchor": "start",
 					"offset": 16
@@ -307,8 +312,112 @@
 				}
 			};
 
+			const engagementSpec = {
+				"$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+				"title": {
+					"text": "Social Media Engagement by Platform Over The Last Four Quarters (Q3 2025 - Q2 2026)",
+					"fontSize": 16,
+					"subtitleFontSize": 12,
+					"anchor": "start",
+					"offset": 14
+				},
+				"width": "container",
+				"height": 420,
+				"autosize": { "type": "fit", "contains": "padding" },
+				"data": {
+					"values": [
+						{ "Quarter": "Q3 2025", "Platform": "Facebook", "Engagement": 954 },
+						{ "Quarter": "Q3 2025", "Platform": "Instagram", "Engagement": 176 },
+						{ "Quarter": "Q3 2025", "Platform": "X", "Engagement": 51 },
+						{ "Quarter": "Q3 2025", "Platform": "LinkedIn", "Engagement": 1291 },
+						{ "Quarter": "Q4 2025", "Platform": "Facebook", "Engagement": 1150 },
+						{ "Quarter": "Q4 2025", "Platform": "Instagram", "Engagement": 376 },
+						{ "Quarter": "Q4 2025", "Platform": "X", "Engagement": 21 },
+						{ "Quarter": "Q4 2025", "Platform": "LinkedIn", "Engagement": 1020 },
+						{ "Quarter": "Q1 2026", "Platform": "Facebook", "Engagement": 328 },
+						{ "Quarter": "Q1 2026", "Platform": "Instagram", "Engagement": 92 },
+						{ "Quarter": "Q1 2026", "Platform": "X", "Engagement": 41 },
+						{ "Quarter": "Q1 2026", "Platform": "LinkedIn", "Engagement": 1150 },
+						{ "Quarter": "Q2 2026", "Platform": "Facebook", "Engagement": 374 },
+						{ "Quarter": "Q2 2026", "Platform": "Instagram", "Engagement": 426 },
+						{ "Quarter": "Q2 2026", "Platform": "X", "Engagement": 51 },
+						{ "Quarter": "Q2 2026", "Platform": "LinkedIn", "Engagement": 1741 }
+					]
+				},
+				"params": [
+					{
+						"name": "legend_select",
+						"select": { "type": "point", "fields": ["Platform"] },
+						"bind": "legend"
+					}
+				],
+				"mark": {
+					"type": "line",
+					"strokeWidth": 3,
+					"point": {
+						"size": 90,
+						"filled": true
+					}
+				},
+				"encoding": {
+					"x": {
+						"field": "Quarter",
+						"type": "ordinal",
+						"sort": ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
+						"axis": {
+							"title": null,
+							"labelAngle": 0,
+							"labelPadding": 8,
+							"ticks": false,
+							"domainColor": "#d1d5db"
+						}
+					},
+					"y": {
+						"field": "Engagement",
+						"type": "quantitative",
+						"scale": { "domain": [0, 2000] },
+						"axis": {
+							"title": "Total Engagement",
+							"format": ",d",
+							"domain": false,
+							"ticks": false,
+							"gridColor": "#ececec"
+						}
+					},
+					"color": {
+						"field": "Platform",
+						"type": "nominal",
+						"scale": {
+							"domain": ["Facebook", "LinkedIn", "X", "Instagram"],
+							"range": ["#0082b5", "#D4AC0D", "#FF4400", "#3aaf4a"]
+						},
+						"legend": {
+							"title": null,
+							"orient": "top",
+							"direction": "horizontal",
+							"labelFontSize": 12,
+							"symbolSize": 100,
+							"offset": 10
+						}
+					},
+					"opacity": {
+						"condition": { "param": "legend_select", "empty": true, "value": 1 },
+						"value": 0.2
+					},
+					"tooltip": [
+						{ "field": "Quarter", "type": "ordinal", "title": "Quarter" },
+						{ "field": "Platform", "type": "nominal", "title": "Platform" },
+						{ "field": "Engagement", "type": "quantitative", "title": "Total Engagement", "format": ",d" }
+					]
+				},
+				"config": {
+					"view": { "stroke": null }
+				}
+			};
+
 			vegaEmbed("#vis-posts", postsSpec).catch(console.error);
 			vegaEmbed("#vis-followers", followersSpec).catch(console.error);
+			vegaEmbed("#vis-engagement", engagementSpec).catch(console.error);
 		</script>
 
 		<!-- Template Scripts -->
