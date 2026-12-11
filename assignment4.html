@@ -14,50 +14,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
 	<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
 	<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-
-	<style id="vega-tooltip-style">
-		#vg-tooltip-element	{
-			visibility: hidden;
-			padding: 8px;
-			position: fixed;
-			z-index: 9999 !important;
-			font-family: sans-serif;
-			font-size: 11px;
-			border-radius: 3px;
-			box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-			background-color: #ffffff !important;
-			border: 1px solid #d9d9d9;
-			color: #333333 !important;
-		}
-		#vg-tooltip-element.visible {
-			visibility: visible;
-		}
-		#vg-tooltip-element table {
-			border-spacing: 0;
-		}
-		#vg-tooltip-element table tr {
-			border: none;
-		}
-		#vg-tooltip-element table tr td {
-			color: #333333 !important;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			padding-top: 2px;
-			padding-bottom: 2px;
-		}
-		#vg-tooltip-element table tr td.key {
-			color: #808080;
-			max-width: 150px;
-			text-align: right;
-			padding-right: 4px;
-		}
-		#vg-tooltip-element table tr td.value {
-			display: block;
-			max-width: 300px;
-			max-height: 7em;
-			text-align: left;
-		}
-	</style>
 </head>
 <body class="is-preload">
 <!-- Header -->
@@ -89,26 +45,47 @@
 		<span class="image fit"><img src="images/Screenshot 2026-12-11 041229.png" alt="After Data is Picked, Pick a Chart" /></span>
 		<span class="image fit"><img src="images/Screenshot 2026-12-11 041253.png" alt="Opens Graph" /></span>
 		<span class="image fit"><img src="images/Screenshot 2026-12-11 043725.png" alt="Look At Graph Data" /></span>
-		<span class="image fit"><img src="images/Screenshot 2026-12-11 041355.png" alt="Look at Dropdown for Countries" /></span>
 		<span class="image fit"><img src="images/Screenshot 2026-12-11 041327.png" alt="Change Height mode" /></span>
-		<img src="images/Screenshot 2026-12-11 041413.png" alt="Change Theme" />
-		<img src="images/Screenshot 2026-12-11 041524.png" alt="Change Pallete" />
-		<img src="images/Screenshot 2026-12-11 042640.png" alt="Data Point Labels" />
-		<span class="image fit"><img src="images/Screenshot 2026-12-11 042646.png" alt="After Data Point Labels Changes" /></span>
-		<img src="images/Screenshot 2026-12-11 042725.png" alt="Plot Background" />
-		<img src="images/Screenshot 2026-12-11 042803.png" alt="Change Plot Background" />
+		
+		<div class="box alt">
+			<div class="row gtr-uniform">
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 041413.png" alt="Change Theme" /></div>
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 041524.png" alt="Change Pallete" /></div>
+			</div>
+		</div>
+		<div class="box alt">
+			<div class="row gtr-uniform">
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 042640.png" alt="Data Point Labels" /></div>
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 042646.png" alt="After Data Point Labels Changes" /></div>
+			</div>
+		</div>
+		<div class="box alt">
+			<div class="row gtr-uniform">
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 042725.png" alt="Plot Background" /></div>
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 042803.png" alt="Change Plot Background" /></div>
+			</div>
+		</div>
 		<img src="images/Screenshot 2026-12-11 043008.png" alt="Change Animation Duration" />
-		<img src="images/Screenshot 2026-12-11 043029.png" alt="Layout Box" />
-		<img src="images/Screenshot 2026-12-11 043232.png" alt="Change Layout box" />
-		<img src="images/Screenshot 2026-12-11 043403.png" alt="Header Box" />
-		<span class="image fit"><img src="images/Screenshot 2026-12-11 043637.png" alt="Change Header and Subtitle Box" /></span>
+		<div class="box alt">
+			<div class="row gtr-uniform">
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 043029.png" alt="Layout Box" /></div>
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 043232.png" alt="Change Layout box" /></div>
+			</div>
+		</div>
+		<div class="box alt">
+			<div class="row gtr-uniform">
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 043403.png" alt="Header Box" /></div>
+				<div class="col-6"><span class="image fit"><img src="images/Screenshot 2026-12-11 043637.png" alt="Change Header and Subtitle Box" /></span></div>
+			</div>
+		</div>
 		<span class="image fit"><img src="images/Screenshot 2026-12-11 043852.png" alt="Change File Name" /></span> 
 		<img src="images/Screenshot 2026-12-11 043929.png" alt="How To Publish" />
-		<img src="images/Screenshot 2026-12-11 044022.png" alt="Back To Projects Button" />
-		<span class="image fit"><img src="images/Screenshot 2026-12-11 044044.png" alt="Projects Page" /></span> 
-
-		
-		
+		<div class="box alt">
+			<div class="row gtr-uniform">
+				<div class="col-6"><img src="images/Screenshot 2026-12-11 044022.png" alt="Back To Projects Button" /></div>
+				<div class="col-6"><span class="image fit"><img src="images/Screenshot 2026-12-11 044044.png" alt="Projects Page" /></span></div>
+			</div>
+		</div>
 <!-- Footer -->
 <footer id="footer" class="wrapper alt">
 	<div class="inner">
